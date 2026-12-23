@@ -4,6 +4,12 @@ section .data
     value_c   dq 500
     byte_data db 0x3A
     word_data dw 0x1234
+    
+    numbers         dq 10, 20, 30, 40, 50
+    indirect_result dq 0
+    second_result   dq 0
+    third_result    dq 0
+    fifth_result    dq 0
 
 section .text
 global main
@@ -31,6 +37,38 @@ main:
     nop
 
     mov eax, 0xAABBCCDD
+    nop
+
+    ; Register and immediate addressing
+    mov rax, rbx
+    mov rcx, 100
+    mov rdx, 0x1234
+    nop
+
+    ; Direct memory addressing
+    mov rax, [rel numbers]
+    nop
+
+    ; Register indirect addressing
+    lea rbx, [rel numbers]
+    mov rax, [rbx]
+    mov [rel indirect_result], rax
+    nop
+
+    ; Based-indexed addressing
+    mov rcx, 2
+    mov rax, [rbx + rcx*8]
+    mov [rel third_result], rax
+    nop
+
+    ; Displacement addressing
+    mov rax, [rbx + 8]
+    mov [rel second_result], rax
+    nop
+
+    mov rcx, 3
+    mov rax, [rbx + rcx*8 + 8]
+    mov [rel fifth_result], rax
     nop
 
     pop rbx
