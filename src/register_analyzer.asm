@@ -10,6 +10,15 @@ section .data
     second_result   dq 0
     third_result    dq 0
     fifth_result    dq 0
+    
+    bit_a      db 0x3C
+    bit_b      db 0x0F
+
+    and_result db 0
+    or_result  db 0
+    xor_result db 0
+    not_result db 0
+    
 
 section .text
 global main
@@ -86,6 +95,31 @@ main:
     mov al, 127
     add al, 1
     nop
+    
+    ; AND
+    mov al, [rel bit_a]
+    and al, [rel bit_b]
+    mov [rel and_result], al
+    nop
+
+    ; OR
+    mov al, [rel bit_a]
+    or al, [rel bit_b]
+    mov [rel or_result], al
+    nop
+
+    ; XOR
+    mov al, [rel bit_a]
+    xor al, [rel bit_b]
+    mov [rel xor_result], al
+    nop
+
+    ; NOT
+    mov al, [rel bit_a]
+    not al
+    mov [rel not_result], al
+    nop
+    
     
     pop rbx
     xor eax, eax
