@@ -71,6 +71,22 @@ main:
     mov [rel fifth_result], rax
     nop
 
+    
+    ; Zero flag
+    mov rax, 25
+    sub rax, 25
+    nop
+
+    ; Carry and sign flags
+    mov ax, 3
+    sub ax, 5
+    nop
+
+    ; Overflow flag
+    mov al, 127
+    add al, 1
+    nop
+    
     pop rbx
     xor eax, eax
     ret
