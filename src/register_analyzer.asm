@@ -121,6 +121,35 @@ main:
     nop
     
     
+    ; RBX, RCX, RDX sub-register relationships
+    mov rbx, 0x123456789ABCDEF0
+    mov bl, 0x55
+    mov bh, 0x66
+    nop
+    mov bx, 0x1122
+    nop
+    mov ebx, 0xAABBCCDD
+    nop
+
+    mov rcx, 0x123456789ABCDEF0
+    mov cl, 0x55
+    mov ch, 0x66
+    nop
+    mov cx, 0x1122
+    nop
+    mov ecx, 0xAABBCCDD
+    nop
+
+    mov rdx, 0x123456789ABCDEF0
+    mov dl, 0x55
+    mov dh, 0x66
+    nop
+    mov dx, 0x1122
+    nop
+    mov edx, 0xAABBCCDD
+    nop
+    
+    
     pop rbx
     xor eax, eax
     ret
