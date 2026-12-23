@@ -181,7 +181,7 @@ In the recorded run the array starts at `0x40302B`.
 
 **127 + 1.** 127 is the largest signed 8-bit value. Adding 1 gives 0x80, which means -128 as a signed number, so OF = 1. As unsigned numbers 127 + 1 = 128 fits in 8 bits, so CF = 0.
 
-**Signed overflow and unsigned carry** describe the same bits under two interpretations. CF reports that the unsigned result is out of range. OF reports that the signed result is out of range. The processor sets both, and the program decides which one is meaningful.
+**Signed overflow and unsigned carry** describe the same bits under two interpretations. CF reports that the unsigned result is out of range. OF reports that the signed result is out of range. The processor updates CF and OF independently, and the program decides which one is meaningful.
 
 SASM lists only the flags that are set. Other names in the list (PF, AF, IF) are not part of this analysis.
 
